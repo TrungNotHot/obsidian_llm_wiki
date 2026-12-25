@@ -10,16 +10,16 @@ Extracts architectural patterns, algorithms, and technology entities from a proj
 Rather than performing a mechanical file copy, the AI agent uses **semantic reasoning** to separate timeless principles from project-specific implementation details, rewriting references so the extracted notes become self-contained, clean, and immediately ready for knowledge synthesis.
 
 > [!IMPORTANT]
-> **Strict Scope Boundary (Raw Ingestion Only)**:
-> This skill focuses **exclusively on harvesting and saving sanitized source articles into `dest_vault/raw/articles/`**. It NEVER touches `wiki/` (concepts, entities) and NEVER modifies `index.md`. The synthesis and cross-linking of these raw articles into the living wiki is strictly delegated to `/kb-compile`.
+> **Scope: raw ingestion only**:
+> This skill focuses **exclusively on harvesting and saving sanitized source articles into `dest_vault/raw/articles/`**. It does not touch `wiki/` (concepts, entities) or modify `index.md`. The synthesis and cross-linking of these raw articles into the living wiki is strictly delegated to `/kb-compile`.
 
 ---
 
 ## 1. Input Parameters & Interaction Rule
 
-- **`src_vault` (REQUIRED — Must Prompt User if Missing)**:
+- **`src_vault` (required)**:
   - Absolute or relative path to the source project repository or vault root (e.g. `/home/tdtr/workspace/code/hr-scorecard` or `./docs`).
-  - **MANDATORY**: If the user invokes `/kb-colluni` without explicitly providing `src_vault`, the agent **MUST STOP and ASK THE USER** for the source vault path before proceeding. Do NOT assume or guess the source vault path.
+  - If the user invokes `/kb-colluni` without `src_vault`, stop and ask for it before proceeding; a guessed path could harvest the wrong project.
 - **Source `.agentignore`**: if `src_vault` (or its repo root) has a `.agentignore`, read it and NEVER read or extract any path it matches (secrets, credentials, env files), even if the catalog lists it.
 - **`dest_vault` (AUTOMATIC DEFAULT)**:
   - Path to the destination General Knowledge Vault.
@@ -63,7 +63,7 @@ All extracted and sanitized documents are saved to:
 ## 3. Raw Layer Isolation Protocol (Zero Wikilinks in raw/)
 
 Per the constitutional Karpathy & Hermes Agent LLM Wiki design, **`raw/` is Layer 1 (Immutable Source Evidence)**.
-- **Strict Invariant**: Files inside `raw/articles/` must **NEVER contain Obsidian wikilinks (`[[...]]`)**. Wikilinks exist exclusively in Layer 2 (`wiki/`).
+- Files inside `raw/articles/` contain no Obsidian wikilinks (`[[...]]`). Wikilinks exist only in Layer 2 (`wiki/`).
 - If wikilinks were kept in `raw/`, they would cause **Graph Pollution** and create **ghost/unresolved backlinks** across the vault.
 
 ### Sanitization Rules:
@@ -110,19 +110,19 @@ tags:
 
 When `/kb-colluni` is triggered:
 
-1. **Step 0 — Parameter Validation & User Prompt (MANDATORY)**:
-   - Apply Section 1: if `src_vault` was not provided, **STOP and ask the user** for it (*"Please provide the path to the source project repository or vault (`src_vault`) to extract universal concepts and entities from."*) and do not proceed with discovery until they answer. `dest_vault` defaults to the current vault; do not ask unless the user overrides it.
+1. **Step 0 — Parameter Validation & User Prompt**:
+   - Apply Section 1: if `src_vault` was not provided, stop and ask the user for it (*"Please provide the path to the source project repository or vault (`src_vault`) to extract universal concepts and entities from."*) and do not proceed with discovery until they answer. `dest_vault` defaults to the current vault; do not ask unless the user overrides it.
 
 2. **Step 1 — Discovery & Inventory (Catalog-First)**:
    - Apply Section 2 (master catalog, directory catalogs, then the fallback if needed).
-   - Present the identified universal candidate list to the user (file names, inferred topics, source locations) and **STOP until the user confirms** which items to harvest. If the confirmed set is **10 or more** files, restate the count and destination before writing.
+   - Present the identified universal candidate list to the user (file names, inferred topics, source locations) and wait until the user confirms which items to harvest. If the confirmed set is **10 or more** files, restate the count and destination before writing.
 
 3. **Step 2 — Semantic Read & Reference Sanitization**:
    - For each file, read the full content.
    - Strip ALL `[[...]]` wikilinks, converting universal concepts to standard architectural terminology and local items to generic case studies.
    - Replace project-internal relative paths with descriptive citations.
    - Apply the Section 3 scrub rule (sensitive and identifying data).
-   - Ensure ZERO `[[wikilinks]]` remain in the article body.
+   - Ensure no `[[wikilinks]]` remain in the article body.
 
 4. **Step 3 — Distillation & File Generation**:
    - Compute the `sha256` of the sanitized body: the UTF-8 text after the frontmatter's closing `---`, with surrounding whitespace stripped (this is how `kb-health` recomputes it for drift checks).

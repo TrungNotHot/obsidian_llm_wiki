@@ -1,6 +1,6 @@
 ---
 name: kb-compile
-description: Scans raw/, summarizes new docs, creates/updates pages in wiki/.
+description: Ingests new sources (files in raw/, including binary documents, or a URL), creates or updates wiki pages, and updates the index and log. Use to add knowledge to the vault.
 ---
 
 # /kb-compile Skill
@@ -14,7 +14,7 @@ Acts as the automated librarian and compiler for incoming information (web artic
 
 ## Workflow Steps:
 
-1. **Step 1 — Session Orientation (CRITICAL)**:
+1. **Step 1 — Session Orientation**:
    - Read `SCHEMA.md` to review the domain taxonomy and page thresholds.
    - Read `index.md` to check existing pages and summaries.
    - Read the last 5 entries of `log.md` to understand recent activity and prevent duplicating work.
@@ -33,7 +33,7 @@ Acts as the automated librarian and compiler for incoming information (web artic
      - Compute the `sha256` of the content body (UTF-8 text after the frontmatter, whitespace stripped; see `SCHEMA.md`).
      - If `<slug>.md` already exists anywhere under `raw/articles/`, compare the new hash with the stored `sha256`:
        - *Identical*: Skip re-compiling (source unchanged, saving tokens).
-       - *Different*: Flag as **Source Drift** and proceed with compilation.
+       - *Different*: Report it as **Source Drift** and ask the user whether to save the new capture under a new dated slug. Never overwrite the stored file (`raw/` is immutable).
      - Save to `raw/articles/[<subfolder>/]<slug>.md` (pick an existing topic subfolder that fits, else the top level; see `SCHEMA.md`) with frontmatter:
        ```yaml
        ---

@@ -114,7 +114,7 @@ Every agent action that reads, writes, or restructures vault content must strict
    - **Web Search Policy**: `/kb-ask` and `/kb-report` may search the web only when the wiki lacks the answer, and MUST ask/notify the user before searching; web-sourced content is labeled unverified.
 
 2. **Baseline Guardrail (`karpathy-guidelines`)**:
-   - *Active on every turn*: Think before editing, make surgical changes (do not touch unrelated notes or reformat arbitrary files), and verify integrity (`check_health.py docs`, link validity) before declaring completion (`verification-before-completion`).
+   - Make surgical changes (do not touch unrelated notes or reformat arbitrary files), and verify integrity (`check_health.py docs`, link validity) before declaring completion (`verification-before-completion`).
    - *Content Quality & Simplicity*: Keep notes atomic, dense, and high-signal. Avoid conversational fluff, redundant preamble, or speculative categorization. Prefer 1 crisp note over multiple empty stubs.
 
 3. **Superpowers (High-Ceremony / Macro Knowledge Work)**:

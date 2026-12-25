@@ -1,6 +1,6 @@
 ---
 name: kb-index
-description: Rebuilds index pages, glossary, and concept maps.
+description: Updates the index catalog, concept map and glossary after notes are added, changed or removed. Use to refresh navigation; /kb-compile is what brings in new sources.
 ---
 
 # /kb-index Skill
@@ -29,12 +29,12 @@ Ensures that as the wiki grows, developers and AI agents can always navigate the
    - **Glossary of Terms**: Alphabetical quick-reference table of core domain terms and acronyms.
    - **Compounding Reports**: Chronological catalog of generated reports with concise one-line summaries.
 
-3b. **Guardrail before overwriting `docs/index.md`** (it is the entry point of every other skill and is gitignored, so git cannot restore it):
+3b. **Guardrail before overwriting `docs/index.md`** (it is the entry point of every other skill and git cannot restore uncommitted edits to it):
    - Compare the rebuilt catalog with the current `docs/index.md`: count entries **added**, **removed** and **changed**, and reuse existing hand-written summaries instead of rewriting them.
    - If any entry is **removed**, or **10 or more** entries are added/changed, show the user this summary (with the removed entries) and **ask for confirmation before writing**.
    - If only a few notes changed, edit the affected entries in place instead of regenerating the whole file.
 
-3c. **Scale rules**: apply the "Index Scaling & Log Rotation" rules in `SCHEMA.md` (split sections over 50 entries; add a topic map above 200 entries). Do not keep a manual page counter in the index header (it drifts); count entries when a threshold needs checking.
+3c. **Scale rules**: apply the "Index Scaling & Log Rotation" rules in `docs/SCHEMA.md` (split sections over 50 entries; add a topic map above 200 entries). Do not keep a manual page counter in the index header (it drifts); count entries when a threshold needs checking.
 
 4. **Log the Operation**:
    - Append to `docs/log.md`:

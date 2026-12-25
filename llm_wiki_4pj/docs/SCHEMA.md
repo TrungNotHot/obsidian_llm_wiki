@@ -30,7 +30,7 @@ It is structured into two parts:
 - **Timestamping**: When modifying an existing page, always update the `updated: YYYY-MM-DD` field in frontmatter.
 - **Master Catalog**: Every created or archived page must be reflected in `docs/index.md`.
 - **Operations Log**: Every operation (compile, index, health, report, archive) must append an entry to `docs/log.md`.
-- **Provenance Markers**: When synthesizing $\ge 3$ sources on a single page, append `^[docs/raw/source-file.md]` to key paragraphs to maintain auditability.
+- **Provenance Markers**: When synthesizing $\ge 3$ sources on a single page, append `^[raw/source-file.md]` to key paragraphs to maintain auditability.
 
 ---
 

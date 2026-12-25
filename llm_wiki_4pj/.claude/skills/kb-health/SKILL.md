@@ -1,6 +1,6 @@
 ---
 name: kb-health
-description: Runs linting checks, creates TODO notes where gaps are found.
+description: Audits the vault (broken links, orphans, stale or conflicting notes, metadata gaps, code-doc drift) and records findings in the wiki TODO list and the log. Use for maintenance, not for answering questions.
 ---
 
 # /kb-health Skill
@@ -52,7 +52,7 @@ Maintains high integrity and low chaos across living documentation. Ensures sour
 
      ## 🟡 Medium Severity: Contested Pages & Stale Notes
      - [ ] Note `[[NoteName]]` is marked `contested: true` with conflicting claims
-     - [ ] Note `[[OldNote]]` is older than a newer source on the same entities (update it, or archive it per the `SCHEMA.md` Archiving Workflow if superseded)
+     - [ ] Note `[[OldNote]]` is older than a newer source on the same entities (update it, or archive it per the `docs/SCHEMA.md` Archiving Workflow if superseded)
 
      ## 🟢 Low Severity: Orphan Pages & Taxonomy Cleanup
      - [ ] Note `[[OrphanNote]]` has 0 inbound links; link it from `docs/index.md` or a concept note

@@ -1,6 +1,6 @@
 ---
 name: kb-index
-description: Rebuilds index pages, glossary, and concept maps.
+description: Updates the index catalog, concept map and glossary after notes are added, changed or removed. Use to refresh navigation; /kb-compile is what brings in new sources.
 ---
 
 # /kb-index Skill

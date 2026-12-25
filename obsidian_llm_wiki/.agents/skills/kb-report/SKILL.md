@@ -1,6 +1,6 @@
 ---
 name: kb-report
-description: Given a question, searches wiki, writes a full report into reports/.
+description: Deep multi-source investigation of a question that writes a permanent report, and may add or update wiki notes, the index and the log. For a quick lookup answered in chat, use /kb-ask.
 ---
 
 # /kb-report Skill

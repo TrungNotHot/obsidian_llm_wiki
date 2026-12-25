@@ -1,6 +1,6 @@
 ---
 name: kb-health
-description: Runs linting checks, creates TODO notes where gaps are found.
+description: Audits the vault (broken links, orphans, stale or conflicting notes, metadata gaps, code-doc drift) and records findings in the wiki TODO list and the log. Use for maintenance, not for answering questions.
 ---
 
 # /kb-health Skill
