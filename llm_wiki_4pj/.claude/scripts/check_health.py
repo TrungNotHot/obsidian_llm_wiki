@@ -81,7 +81,7 @@ def audit_vault(vault_path: Path):
             # Page older than a source it cites: a cited raw/ file was ingested >90 days after the page's `updated`
             if upd_match:
                 src_block = re.search(r"^sources:\s*(\[.*?\]|\n(?:\s+-\s+.*\n?)+)", fm_text, re.MULTILINE)
-                for src in re.findall(r"raw/[^\s,\]#\"']+\.md", src_block.group(1)) if src_block else []:
+                for src in re.findall(r"raw/[^\[\]\"`<>|*#^\n]+?\.md", src_block.group(1)) if src_block else []:
                     sp = vault_path / src
                     if not sp.exists():
                         continue

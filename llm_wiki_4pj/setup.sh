@@ -32,13 +32,19 @@ cp -rn "$SCRIPT_DIR/.agents/"* "$TARGET_DIR/.agents/"
 echo "📦 Copying .claude (Claude Code skills)..."
 mkdir -p "$TARGET_DIR/.claude"
 cp -rn "$SCRIPT_DIR/.claude/"* "$TARGET_DIR/.claude/"
-[ -f "$SCRIPT_DIR/.agents/.agentignore" ] && [ ! -f "$TARGET_DIR/.agents/.agentignore" ] && cp "$SCRIPT_DIR/.agents/.agentignore" "$TARGET_DIR/.agents/"
 
 # 1c. Copy AGENTS.md workspace guidelines if not present
 if [ -f "$SCRIPT_DIR/AGENTS.md" ] && [ ! -f "$TARGET_DIR/AGENTS.md" ]; then
     echo "📋 Copying AGENTS.md guidelines..."
     cp "$SCRIPT_DIR/AGENTS.md" "$TARGET_DIR/AGENTS.md"
 fi
+
+# 1c2. Claude Code guidelines and agent ignore rules, if not present
+for f in CLAUDE.md .agentignore; do
+    if [ -f "$SCRIPT_DIR/$f" ] && [ ! -f "$TARGET_DIR/$f" ]; then
+        cp "$SCRIPT_DIR/$f" "$TARGET_DIR/$f"
+    fi
+done
 
 # 1d. Graphify ignore rules (keeps docs/, .claude/, .agents/ out of the code graph)
 if [ -f "$SCRIPT_DIR/.graphifyignore" ] && [ ! -f "$TARGET_DIR/.graphifyignore" ]; then
