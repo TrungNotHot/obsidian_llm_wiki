@@ -132,7 +132,23 @@ def audit_vault(vault_path: Path):
         "outdated_vs_source": outdated_vs_source,
     }
     result.update(mechanical_checks(vault_path, md_files))
+    result["missing_sources"] = missing_sources(vault_path, md_files)
     return result
+
+
+def missing_sources(vault_path, md_files):
+    """Cited raw/articles/ paths with no file there, with the new location if the file was moved."""
+    rel = lambda f: f.relative_to(vault_path).as_posix()
+    by_name = {f.name: rel(f) for f in md_files if rel(f).startswith("raw/")}
+    out = []
+    for f in md_files:
+        if rel(f).startswith("raw/") or re.match(r"(log(-\d{4})?|TODO|SCHEMA)(\.example)?$|.*\.example$", f.stem):
+            continue  # history and examples may name old or made-up paths
+        text = f.read_text(encoding="utf-8", errors="ignore")
+        for src in sorted(set(re.findall(r"raw/articles/[^\[\]\"`<>|*#^\n]+?\.md", text))):
+            if not (vault_path / src).exists():
+                out.append({"file": rel(f), "source": src, "found": by_name.get(Path(src).name)})
+    return out
 
 
 REQUIRED_FM = ("title", "created", "updated", "type", "tags")
@@ -288,6 +304,8 @@ def main():
     section("Not in index.md", result["missing_in_index"], str, "no index.md")
     section("Missing frontmatter fields", result["frontmatter_missing"], lambda x: f"{x['file']}: {', '.join(x['missing'])}")
     section("Tags outside SCHEMA.md taxonomy", result["unknown_tags"], lambda x: f"{x['file']}: {', '.join(x['tags'])}", "taxonomy not found in SCHEMA.md")
+    section("Cited raw paths that do not exist", result["missing_sources"],
+            lambda x: f"{x['file']}: {x['source']} -> {x['found'] or 'not found under raw/'}")
     section("Source drift (raw/ body != stored sha256)", result["source_drift"], str)
     section("confidence: high with fewer than 2 sources", result["high_single_source"], str)
     section("confidence: low", result["low_confidence"], str)

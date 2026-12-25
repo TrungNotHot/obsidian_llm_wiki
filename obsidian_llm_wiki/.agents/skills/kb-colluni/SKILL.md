@@ -56,7 +56,7 @@ If `index.md` is absent or does not explicitly categorize universal sections:
 - If the source vault does not use the `universal/` and `local/` convention, pick candidates by judgement (timeless, reusable patterns and platforms) and let the user confirm them in Step 1 of the workflow.
 
 All extracted and sanitized documents are saved to:
-- `dest_vault/raw/articles/<kebab-case-slug>.md`
+- `dest_vault/raw/articles/[<subfolder>/]<kebab-case-slug>.md` (pick an existing topic subfolder that fits, else the top level; see `SCHEMA.md`)
 
 ---
 
@@ -126,12 +126,12 @@ When `/kb-colluni` is triggered:
 
 4. **Step 3 — Distillation & File Generation**:
    - Compute the `sha256` of the sanitized body: the UTF-8 text after the frontmatter's closing `---`, with surrounding whitespace stripped (this is how `kb-health` recomputes it for drift checks).
-   - **Check the destination first**: if `dest_vault/raw/articles/<kebab-case-slug>.md` already exists, compare its stored `sha256` with the new one. *Identical*: skip (already harvested). *Different*: do NOT overwrite (raw is immutable); report it as source drift and ask the user whether to save under a new dated slug.
+   - **Check the destination first**: if `<kebab-case-slug>.md` already exists anywhere under `dest_vault/raw/articles/` (search subfolders too), compare its stored `sha256` with the new one. *Identical*: skip (already harvested). *Different*: do NOT overwrite (raw is immutable); report it as source drift and ask the user whether to save under a new dated slug.
    - Construct standard frontmatter (`source_vault`, `source_file`, `ingested`, `sha256`, `tags`).
-   - Write the resulting markdown file to `dest_vault/raw/articles/<kebab-case-slug>.md`.
+   - Write the resulting markdown file to `dest_vault/raw/articles/[<subfolder>/]<kebab-case-slug>.md`.
 
 5. **Step 4 — Audit & Verification**:
-   - Verify that no wikilink remains in the written `raw/articles/*.md` files. Ignore fenced and inline code (shell conditionals like `[[ -f x ]]` are not wikilinks); a wikilink is `[[Name]]` or `[[Name|Alias]]` in prose.
+   - Verify that no wikilink remains in the files written under `raw/articles/`. Ignore fenced and inline code (shell conditionals like `[[ -f x ]]` are not wikilinks); a wikilink is `[[Name]]` or `[[Name|Alias]]` in prose.
    - Verify valid YAML frontmatter with `sha256` and `source_vault`.
 
 6. **Step 5 — Log & Next Steps**:

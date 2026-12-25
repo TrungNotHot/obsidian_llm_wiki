@@ -27,14 +27,14 @@ Acts as the automated librarian and compiler for incoming information (web artic
        # Or scan all binary files:
        uv run --with "markitdown[all]" python3 .agents/scripts/parse_document.py
        ```
-     - The script automatically handles SHA-256 caching, prevents duplicate conversion, and outputs to `raw/articles/<slug>.md`.
+     - The script automatically handles SHA-256 caching, prevents duplicate conversion, and outputs to `raw/articles/<slug>.md`. A conversion you have since moved into a subfolder is detected and not redone.
      - Read the generated `raw/articles/<slug>.md` in full to proceed with distillation.
    - **If a URL is provided**: Fetch the page as clean markdown with `read_url_content`.
      - Compute the `sha256` of the content body (UTF-8 text after the frontmatter, whitespace stripped; see `SCHEMA.md`).
-     - If the file already exists in `raw/articles/`, compare the new hash with the stored `sha256`:
+     - If `<slug>.md` already exists anywhere under `raw/articles/`, compare the new hash with the stored `sha256`:
        - *Identical*: Skip re-compiling (source unchanged, saving tokens).
        - *Different*: Flag as **Source Drift** and proceed with compilation.
-     - Save to `raw/articles/<slug>.md` with frontmatter:
+     - Save to `raw/articles/[<subfolder>/]<slug>.md` (pick an existing topic subfolder that fits, else the top level; see `SCHEMA.md`) with frontmatter:
        ```yaml
        ---
        source_url: https://...
@@ -42,7 +42,7 @@ Acts as the automated librarian and compiler for incoming information (web artic
        sha256: <hex-digest-of-body>
        ---
        ```
-   - **If local files in `raw/`**: Inspect newly added or modified source files and read them in full.
+   - **If local files in `raw/`**: Inspect newly added or modified source files in every subfolder (`find raw -name '*.md'`) and read them in full.
 
 3. **Step 3 — Distill & Check Thresholds**:
    - Identify core concepts, entities, architectural patterns, and business rules.
@@ -80,7 +80,7 @@ Acts as the automated librarian and compiler for incoming information (web artic
    - Append to `log.md`:
      ```markdown
      ## [YYYY-MM-DD] Compile | <Source Title>
-     - Source: `raw/articles/<file>.md`
+     - Source: `raw/articles/[<subfolder>/]<file>.md`
      - Created/Updated: `[[ConceptOrEntityPage]]`
      - Contradictions flagged: None (or list conflicting notes)
      ```

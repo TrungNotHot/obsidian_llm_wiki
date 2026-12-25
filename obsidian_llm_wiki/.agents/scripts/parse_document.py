@@ -73,6 +73,8 @@ def convert_file(
     sha256 = compute_sha256(file_path)
     slug = slugify(file_path.stem)
     out_file = output_dir / f"{slug}.md"
+    if not force:  # an earlier conversion may have been moved into a subfolder
+        out_file = next((m for m in output_dir.rglob("*.md") if get_cached_sha256(m) == sha256), out_file)
 
     # Relative path from vault root for auditability
     try:

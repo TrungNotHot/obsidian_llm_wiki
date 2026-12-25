@@ -65,6 +65,8 @@ sha256: <hex-digest> # text sources: hash of the note body (UTF-8 text after the
 `kb-health` re-verifies the hash of text sources only; notes with `original_type` (binary conversions) are skipped.
 Cross-vault harvests by `/kb-colluni` use `source_vault` and `source_file` (path inside the source vault) instead of `source_url`, with a body `sha256` and no `original_type`.
 
+`raw/articles/` may be split into topic subfolders (e.g. `raw/articles/k8s/`), at any depth. File names stay unique across all of `raw/`, so a file can always be found by name. Moving a file is allowed (its content and `sha256` do not change); afterwards run `/kb-health` to update the paths that cite it.
+
 ---
 
 ## Page Thresholds & Safety Gates
